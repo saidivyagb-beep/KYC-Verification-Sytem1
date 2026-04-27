@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # KYC Verification System
 
 End-to-end KYC onboarding system with:
@@ -160,3 +161,6 @@ git push -u origin main
 ## Notes
 - Full technical explanation is in [backend/EXPLAINER.md](backend/EXPLAINER.md).
 - SQLite + local media storage are used for simplicity and evaluation.
+=======
+# KYC-Verification-Sytem
+>>>>>>> 1b5d7c4ded6eaca9cc717ef867bb3d6a32ac64ab
