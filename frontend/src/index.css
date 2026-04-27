@@ -1,0 +1,135 @@
+@import url("https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg-main: #f2f7f9;
+  --bg-accent: #d6eef0;
+  --bg-secondary: #dbe6f3;
+  --text-main: #0f172a;
+  --text-muted: #475569;
+  --card-border: #d7e0ea;
+}
+
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    color: var(--text-main);
+    font-family: "Manrope", "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    background:
+      radial-gradient(circle at 12% 8%, var(--bg-accent) 0%, transparent 38%),
+      radial-gradient(circle at 88% 4%, var(--bg-secondary) 0%, transparent 32%),
+      linear-gradient(180deg, #f8fbfd 0%, var(--bg-main) 55%, #eef4f9 100%);
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: "Space Grotesk", "Manrope", "Segoe UI", sans-serif;
+    letter-spacing: -0.015em;
+  }
+}
+
+@layer components {
+  .ui-card {
+    @apply rounded-2xl border bg-white/90 shadow-[0_14px_40px_-24px_rgba(15,23,42,0.5)] backdrop-blur-sm;
+    border-color: var(--card-border);
+  }
+
+  .ui-card-soft {
+    @apply rounded-xl border bg-slate-50/80;
+    border-color: #e3ebf4;
+  }
+
+  .ui-input {
+    @apply w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-800 outline-none transition-all duration-200 placeholder:text-slate-400 focus:border-cyan-600 focus:ring-4 focus:ring-cyan-100 disabled:cursor-not-allowed disabled:bg-slate-100;
+  }
+
+  .ui-select {
+    @apply ui-input appearance-none;
+    background-image: linear-gradient(45deg, transparent 50%, #0f172a 50%),
+      linear-gradient(135deg, #0f172a 50%, transparent 50%);
+    background-position: calc(100% - 16px) calc(1em + 1px), calc(100% - 11px) calc(1em + 1px);
+    background-size: 5px 5px, 5px 5px;
+    background-repeat: no-repeat;
+  }
+
+  .ui-textarea {
+    @apply ui-input min-h-[80px] resize-y;
+  }
+
+  .ui-file {
+    @apply mt-2 block w-full text-xs text-slate-600 file:mr-3 file:rounded-lg file:border-0 file:bg-slate-200 file:px-3 file:py-1.5 file:text-xs file:font-semibold file:text-slate-700 hover:file:bg-slate-300 disabled:cursor-not-allowed;
+  }
+
+  .ui-btn {
+    @apply inline-flex items-center justify-center rounded-xl px-4 py-2.5 text-sm font-semibold transition-all duration-200 disabled:cursor-not-allowed disabled:opacity-55;
+  }
+
+  .ui-btn-primary {
+    @apply ui-btn bg-slate-900 text-white hover:-translate-y-0.5 hover:bg-slate-800;
+  }
+
+  .ui-btn-secondary {
+    @apply ui-btn bg-cyan-700 text-white hover:-translate-y-0.5 hover:bg-cyan-600;
+  }
+
+  .ui-btn-success {
+    @apply ui-btn bg-emerald-600 text-white hover:-translate-y-0.5 hover:bg-emerald-500;
+  }
+
+  .ui-btn-danger {
+    @apply ui-btn bg-rose-600 text-white hover:-translate-y-0.5 hover:bg-rose-500;
+  }
+
+  .ui-btn-warning {
+    @apply ui-btn bg-amber-500 text-white hover:-translate-y-0.5 hover:bg-amber-400;
+  }
+
+  .ui-btn-ghost {
+    @apply ui-btn border border-slate-300 bg-white text-slate-700 hover:-translate-y-0.5 hover:bg-slate-100;
+  }
+
+  .ui-alert-success {
+    @apply rounded-xl border border-emerald-200 bg-emerald-50 px-3 py-2 text-sm font-medium text-emerald-700;
+  }
+
+  .ui-alert-error {
+    @apply rounded-xl border border-rose-200 bg-rose-50 px-3 py-2 text-sm font-medium text-rose-700;
+  }
+
+  .ui-tab {
+    @apply w-full rounded-lg px-3 py-2 text-sm font-semibold transition-all duration-200;
+  }
+
+  .ui-tab-active {
+    @apply bg-white text-slate-900 shadow-sm;
+  }
+
+  .ui-tab-idle {
+    @apply text-slate-500 hover:text-slate-800;
+  }
+}
+
+@keyframes riseIn {
+  0% {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-rise-in {
+  animation: riseIn 420ms ease-out both;
+}

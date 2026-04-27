@@ -1,0 +1,20 @@
+services:
+  - type: web
+    name: kyc-verification-system
+    env: python
+    plan: free
+    rootDir: backend
+    buildCommand: |
+      cd ../frontend && npm install && npm run build
+      cd ../backend && pip install -r requirements.txt
+      python manage.py migrate
+      python manage.py collectstatic --noinput
+      python manage.py seed_demo_data
+    startCommand: gunicorn config.wsgi:application
+    envVars:
+      - key: DJANGO_DEBUG
+        value: "false"
+      - key: DJANGO_SECRET_KEY
+        generateValue: true
+      - key: DJANGO_ALLOWED_HOSTS
+        value: .onrender.com
